@@ -24,11 +24,15 @@ jobs:
       - name: 3. Instalar dependências
         run: npm ci
 
-      - name: 4. Checar tipagem (TypeScript)
+      - name: 4. Gerar Prisma Client
+        run: npx prisma generate
+
+      - name: 5. Checar tipagem (TypeScript)
         run: npm run typecheck
 
-      - name: 5. Compilar projeto (Build)
+      - name: 6. Compilar projeto (Build)
         run: npm run build
 
-      - name: 6. Rodar testes
+      - name: 7. Rodar testes
         run: npm test
+        

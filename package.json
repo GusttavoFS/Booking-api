@@ -13,6 +13,7 @@
     "author": "",
     "license": "ISC",
     "dependencies": {
+        "@prisma/client": "^6.19.3",
         "dotenv": "^16.6.1",
         "fastify": "^5.12.9",
         "zod": "^3.25.76"
@@ -20,7 +21,7 @@
     "devDependencies": {
         "@types/node": "^22.20.8",
         "prima": "^0.0.1",
-        "prisma": "^6.4.1",
+        "prisma": "^6.19.3",
         "tsx": "^4.23.16",
         "typescript": "^5.9.3"
     },
