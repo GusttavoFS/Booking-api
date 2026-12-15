@@ -1,0 +1,31 @@
+{
+    "name": "booking-api",
+    "version": "1.0.0",
+    "description": "API robusta para agendamento de horários em tempo real",
+    "main": "dist/server.js",
+    "scripts": {
+        "dev": "tsx watch src/server.ts",
+        "build": "tsc",
+        "typecheck": "tsc --noEmit",
+        "test": "echo \"No tests yet\" && exit 0"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "dependencies": {
+        "dotenv": "^16.6.1",
+        "fastify": "^5.12.9",
+        "zod": "^3.25.76"
+    },
+    "devDependencies": {
+        "@types/node": "^22.20.8",
+        "prima": "^0.0.1",
+        "prisma": "^6.4.1",
+        "tsx": "^4.23.16",
+        "typescript": "^5.9.3"
+    },
+    "directories": {
+        "doc": "docs"
+    },
+    "type": "commonjs"
+}
