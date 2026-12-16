@@ -1,0 +1,42 @@
+### 1. Listar Serviços Disponíveis (para pegar o serviceId)
+# @name listServices
+GET http://localhost:3333/services
+
+### 2. Login como Cliente (CLIENT)
+# @name loginClient
+POST http://localhost:3333/sessions
+Content-Type: application/json
+
+{
+  "email": "joao@email.com",
+  "password": "senha123"
+}
+
+### 3. Criar Agendamento (Segunda-feira, 21/12/2026 às 14:00 UTC)
+# @name createBooking
+POST http://localhost:3333/bookings
+Authorization: Bearer {{loginClient.response.body.token}}
+Content-Type: application/json
+
+{
+  "serviceId": "{{listServices.response.body.services[0].id}}",
+  "startTime": "2026-12-21T14:00:00.000Z"
+}
+
+### 4. Testar Conflito de Horário (Deve retornar 409 Conflict)
+POST http://localhost:3333/bookings
+Authorization: Bearer {{loginClient.response.body.token}}
+Content-Type: application/json
+
+{
+  "serviceId": "{{listServices.response.body.services[0].id}}",
+  "startTime": "2026-12-21T14:15:00.000Z"
+}
+
+### 5. Listar Meus Agendamentos
+GET http://localhost:3333/bookings
+Authorization: Bearer {{loginClient.response.body.token}}
+
+### 6. Cancelar Agendamento
+PATCH http://localhost:3333/bookings/{{createBooking.response.body.booking.id}}/cancel
+Authorization: Bearer {{loginClient.response.body.token}}

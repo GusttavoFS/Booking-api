@@ -1,19 +1,4 @@
-### 1. Health Check
-GET http://localhost:3333/health
-
-### 2. Cadastrar um Prestador de Serviço (PROVIDER)
-POST http://localhost:3333/users
-Content-Type: application/json
-
-{
-  "name": "Carlos Barbeiro",
-  "email": "carlos@barbearia.com",
-  "phone": "11999999999",
-  "password": "senha123",
-  "role": "PROVIDER"
-}
-
-### 3. Cadastrar um Cliente (CLIENT)
+### 0. Cadastrar Cliente (garante que o usuário existe no banco; se já existir, pode ignorar o 409)
 POST http://localhost:3333/users
 Content-Type: application/json
 
@@ -25,16 +10,45 @@ Content-Type: application/json
   "role": "CLIENT"
 }
 
-### 4. Fazer Login (Captura o token automaticamente)
-# @name login
+### 1. Listar Serviços Disponíveis (para pegar o serviceId)
+# @name listServices
+GET http://localhost:3333/services
+
+### 2. Login como Cliente (CLIENT)
+# @name loginClient
 POST http://localhost:3333/sessions
 Content-Type: application/json
 
 {
-  "email": "carlos@barbearia.com",
+  "email": "joao@email.com",
   "password": "senha123"
 }
 
-### 5. Testar Rota Protegida (/me)
-GET http://localhost:3333/me
-Authorization: Bearer {{login.response.body.token}}
+### 3. Criar Agendamento (Segunda-feira, 21/12/2026 às 14:00 UTC)
+# @name createBooking
+POST http://localhost:3333/bookings
+Authorization: Bearer {{loginClient.response.body.token}}
+Content-Type: application/json
+
+{
+  "serviceId": "{{listServices.response.body.services[0].id}}",
+  "startTime": "2026-12-21T14:00:00.000Z"
+}
+
+### 4. Testar Conflito de Horário (Deve retornar 409 Conflict)
+POST http://localhost:3333/bookings
+Authorization: Bearer {{loginClient.response.body.token}}
+Content-Type: application/json
+
+{
+  "serviceId": "{{listServices.response.body.services[0].id}}",
+  "startTime": "2026-12-21T14:15:00.000Z"
+}
+
+### 5. Listar Meus Agendamentos
+GET http://localhost:3333/bookings
+Authorization: Bearer {{loginClient.response.body.token}}
+
+### 6. Cancelar Agendamento
+PATCH http://localhost:3333/bookings/{{createBooking.response.body.booking.id}}/cancel
+Authorization: Bearer {{loginClient.response.body.token}}

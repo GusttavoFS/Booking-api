@@ -4,6 +4,7 @@ import fastifyJwt from '@fastify/jwt';
 import { authRoutes } from './routes/auth.routes';
 import { servicesRoutes } from './routes/services.routes';
 import { availabilityRoutes } from './routes/availability.routes';
+import { bookingsRoutes } from './routes/bookings.routes';
 
 const app = Fastify({ logger: true });
 
@@ -15,6 +16,7 @@ app.register(fastifyJwt, {
 app.register(servicesRoutes);
 app.register(authRoutes);
 app.register(availabilityRoutes);
+app.register(bookingsRoutes);
 
 app.get('/health', async () => {
   return { status: 'ok', timestamp: new Date().toISOString() };
