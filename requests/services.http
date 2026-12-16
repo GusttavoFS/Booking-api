@@ -1,0 +1,24 @@
+### 1. Fazer Login como Prestador (PROVIDER)
+# @name loginProvider
+POST http://localhost:3333/sessions
+Content-Type: application/json
+
+{
+  "email": "carlos@barbearia.com",
+  "password": "senha123"
+}
+
+### 2. Criar um novo serviço (Rota Protegida - Apenas PROVIDER)
+POST http://localhost:3333/services
+Authorization: Bearer {{loginProvider.response.body.token}}
+Content-Type: application/json
+
+{
+  "name": "Corte de Cabelo + Barba",
+  "description": "Corte na tesoura ou máquina com acabamento completo.",
+  "durationMinutes": 45,
+  "priceInCents": 6500
+}
+
+### 3. Listar todos os serviços disponíveis (Rota Pública)
+GET http://localhost:3333/services

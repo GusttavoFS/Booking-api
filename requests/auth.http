@@ -25,7 +25,8 @@ Content-Type: application/json
   "role": "CLIENT"
 }
 
-### 4. Fazer Login (Copiar o token da resposta)
+### 4. Fazer Login (Captura o token automaticamente)
+# @name login
 POST http://localhost:3333/sessions
 Content-Type: application/json
 
@@ -36,4 +37,4 @@ Content-Type: application/json
 
 ### 5. Testar Rota Protegida (/me)
 GET http://localhost:3333/me
-Authorization: Bearer COLE_SEU_TOKEN_AQUI
+Authorization: Bearer {{login.response.body.token}}

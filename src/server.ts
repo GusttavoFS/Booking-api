@@ -2,13 +2,16 @@ import 'dotenv/config';
 import Fastify from 'fastify';
 import fastifyJwt from '@fastify/jwt';
 import { authRoutes } from './routes/auth.routes';
+import { servicesRoutes } from './routes/services.routes';
 
 const app = Fastify({ logger: true });
+
 
 app.register(fastifyJwt, {
   secret: process.env.JWT_SECRET || 'fallback-secret-dev',
 });
 
+app.register(servicesRoutes);
 app.register(authRoutes);
 
 app.get('/health', async () => {
