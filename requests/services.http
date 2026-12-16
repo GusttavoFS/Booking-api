@@ -15,7 +15,6 @@ Content-Type: application/json
 
 {
   "name": "Corte de Cabelo + Barba",
-  "description": "Corte na tesoura ou máquina com acabamento completo.",
   "durationMinutes": 45,
   "priceInCents": 6500
 }

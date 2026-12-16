@@ -12,7 +12,6 @@ export async function servicesRoutes(app: FastifyInstance) {
 
     const createServiceSchema = z.object({
       name: z.string().min(2, 'O nome do serviço deve ter pelo menos 2 caracteres'),
-      description: z.string().optional(),
       durationMinutes: z.number().int().min(5, 'Duração mínima de 5 minutos'),
       priceInCents: z.number().int().nonnegative('O preço não pode ser negativo'),
     });
@@ -22,13 +21,12 @@ export async function servicesRoutes(app: FastifyInstance) {
       return reply.status(400).send({ message: 'Dados inválidos', errors: parsed.error.format() });
     }
 
-    const { name, description, durationMinutes, priceInCents } = parsed.data;
+    const { name,durationMinutes, priceInCents } = parsed.data;
 
     const service = await prisma.service.create({
       data: {
         providerId: request.user.sub,
         name,
-        description,
         durationMinutes,
         priceInCents,
       },
