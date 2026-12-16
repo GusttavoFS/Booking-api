@@ -1,0 +1,39 @@
+### 1. Health Check
+GET http://localhost:3333/health
+
+### 2. Cadastrar um Prestador de Serviço (PROVIDER)
+POST http://localhost:3333/users
+Content-Type: application/json
+
+{
+  "name": "Carlos Barbeiro",
+  "email": "carlos@barbearia.com",
+  "phone": "11999999999",
+  "password": "senha123",
+  "role": "PROVIDER"
+}
+
+### 3. Cadastrar um Cliente (CLIENT)
+POST http://localhost:3333/users
+Content-Type: application/json
+
+{
+  "name": "João Silva",
+  "email": "joao@email.com",
+  "phone": "11988888888",
+  "password": "senha123",
+  "role": "CLIENT"
+}
+
+### 4. Fazer Login (Copiar o token da resposta)
+POST http://localhost:3333/sessions
+Content-Type: application/json
+
+{
+  "email": "carlos@barbearia.com",
+  "password": "senha123"
+}
+
+### 5. Testar Rota Protegida (/me)
+GET http://localhost:3333/me
+Authorization: Bearer COLE_SEU_TOKEN_AQUI
