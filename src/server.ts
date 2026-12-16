@@ -2,6 +2,7 @@ import Fastify from 'fastify';
 import fastifyJwt from '@fastify/jwt';
 import fastifySwagger from '@fastify/swagger';
 import fastifySwaggerUi from '@fastify/swagger-ui';
+import cors from '@fastify/cors';
 
 import { authRoutes } from './routes/auth.routes';
 import { servicesRoutes } from './routes/services.routes';
@@ -12,6 +13,11 @@ export const app = Fastify({ logger: true });
 
 app.register(fastifyJwt, {
   secret: process.env.JWT_SECRET || 'supersecret-dev-key',
+});
+
+app.register(cors, {
+  origin: true,
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
 });
 
 // Documentação OpenAPI / Swagger

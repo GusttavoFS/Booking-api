@@ -4,16 +4,18 @@
     "description": "API robusta para agendamento de horários em tempo real",
     "main": "dist/server.js",
     "scripts": {
-        "dev": "tsx watch src/server.ts",
-        "build": "tsc",
-        "typecheck": "tsc --noEmit",
-        "test": "vitest run",
-        "test:watch": "vitest"
-    },
+    "dev": "tsx watch src/server.ts",
+    "build": "npx prisma generate && tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
     "keywords": [],
     "author": "",
     "license": "ISC",
     "dependencies": {
+        "@fastify/cors": "^11.4.3",
         "@fastify/jwt": "^10.2.9",
         "@fastify/swagger": "^9.10.0",
         "@fastify/swagger-ui": "^6.1.5",
