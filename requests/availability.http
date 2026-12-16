@@ -1,0 +1,28 @@
+### 1. Login do Prestador
+# @name loginProvider
+POST http://localhost:3333/sessions
+Content-Type: application/json
+
+{
+  "email": "carlos@barbearia.com",
+  "password": "senha123"
+}
+
+### 2. Configurar Horários de Atendimento (Segunda a Sexta, 09:00 às 18:00)
+# @name setAvailability
+POST http://localhost:3333/availability
+Authorization: Bearer {{loginProvider.response.body.token}}
+Content-Type: application/json
+
+{
+  "slots": [
+    { "dayOfWeek": 1, "startTime": "09:00", "endTime": "18:00" },
+    { "dayOfWeek": 2, "startTime": "09:00", "endTime": "18:00" },
+    { "dayOfWeek": 3, "startTime": "09:00", "endTime": "18:00" },
+    { "dayOfWeek": 4, "startTime": "09:00", "endTime": "18:00" },
+    { "dayOfWeek": 5, "startTime": "09:00", "endTime": "18:00" }
+  ]
+}
+
+### 3. Consultar Disponibilidade do Prestador (Público)
+GET http://localhost:3333/providers/{{setAvailability.response.body.availability[0].providerId}}/availability
